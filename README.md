@@ -146,6 +146,8 @@ esiosapy depends on [Pydantic](https://docs.pydantic.dev/), [requests](https://r
 
 All contributions are welcome! Please read the [contributing guide](CONTRIBUTING.md) for details on how to get started.
 
+esiosapy is written and maintained by [Marcos Alonso](https://marcosalonso.dev/) (M4RC0Sx).
+
 ## License
 
 This project is licensed under the GPL-3.0-or-later license. See the [LICENSE](LICENSE) file for details.
