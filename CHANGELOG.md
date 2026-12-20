@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.3](https://github.com/M4RC0Sx/esiosapy/compare/v3.0.2...v3.0.3) (2026-12-20)
+
+### Documentation
+
+* credit Marcos Alonso as author ([15a883d](https://github.com/M4RC0Sx/esiosapy/commit/15a883dd75359598ad0cc163aef752e47256d240))
+
 ## [3.0.2](https://github.com/M4RC0Sx/esiosapy/compare/v3.0.1...v3.0.2) (2026-02-26)
 
 ### Continuous Integration

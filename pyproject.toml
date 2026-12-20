@@ -1,6 +1,6 @@
 [project]
 name = "esiosapy"
-version = "3.0.2"
+version = "3.0.3"
 description = "Unofficial ESIOS API Python library. Up to date and fully equipped."
 authors = [{ name = "Marcos Alonso", email = "contact@marcosalonso.dev" }]
 requires-python = ">=3.10,<4"
