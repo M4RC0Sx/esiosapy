@@ -1,13 +1,15 @@
 site_name: esiosapy
 site_description: Unofficial ESIOS API Python library
-site_author: M4RC0Sx
+site_author: Marcos Alonso
 site_url: https://m4rc0sx.github.io/esiosapy/
+copyright: Marcos Alonso (M4RC0Sx) · GPL-3.0-or-later
 
 repo_name: M4RC0Sx/esiosapy
 repo_url: https://github.com/M4RC0Sx/esiosapy
 
 theme:
   name: material
+  custom_dir: docs/overrides
   palette:
     - media: "(prefers-color-scheme)"
       toggle:
@@ -46,6 +48,24 @@ plugins:
             show_root_heading: true
             show_category_heading: true
             docstring_style: sphinx
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: >-
+        esiosapy is an unofficial Python client for the API of ESIOS, the
+        information system of Red Eléctrica de España (REE), the Spanish
+        electricity system operator. It offers sync and async clients to search
+        indicators, fetch their values and download archives, with typed models,
+        retries with backoff and a CLI to list indicators and archives. It is
+        written and maintained by Marcos Alonso (https://marcosalonso.dev/) and is
+        not affiliated with REE.
+      sections:
+        Usage documentation:
+          - index.md: Installation, quick start, sync and async clients, CLI, timeouts and logging
+        API reference:
+          - api.md: Clients, managers, exceptions, constants and models
+
+exclude_docs: |
+  /overrides/
 
 nav:
   - Home: index.md
@@ -68,3 +88,6 @@ extra:
       link: https://github.com/M4RC0Sx/esiosapy
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/esiosapy/
+    - icon: fontawesome/solid/user
+      link: https://marcosalonso.dev/
+      name: Marcos Alonso

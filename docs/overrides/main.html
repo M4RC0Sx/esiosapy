@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% set is_home = page and page.canonical_url == config.site_url %}
+  {% set website_id = config.site_url ~ "#website" %}
+  {% set software_id = config.site_url ~ "#software" %}
+  {% set author = {
+    "@type": "Person",
+    "@id": "https://marcosalonso.dev/#person",
+    "name": "Marcos Alonso",
+    "alternateName": "M4RC0Sx",
+    "url": "https://marcosalonso.dev/",
+    "sameAs": ["https://github.com/M4RC0Sx"],
+  } %}
+  {% set website = {
+    "@type": "WebSite",
+    "@id": website_id,
+    "name": config.site_name,
+    "url": config.site_url,
+    "description": config.site_description,
+  } %}
+  {% set software = {
+    "@type": "SoftwareSourceCode",
+    "@id": software_id,
+    "name": config.site_name,
+    "description": config.site_description,
+    "url": config.site_url,
+    "codeRepository": config.repo_url,
+    "programmingLanguage": "Python",
+    "runtimePlatform": "CPython",
+    "license": "https://spdx.org/licenses/GPL-3.0-or-later",
+    "sameAs": ["https://pypi.org/project/esiosapy/", config.repo_url],
+    "subjectOf": "https://marcosalonso.dev/en/projects/esiosapy/",
+    "author": author,
+  } %}
+  {% set graph = [website, software] %}
+  {% if page and not is_home %}
+    {% set article = {
+      "@type": "TechArticle",
+      "headline": page.title | striptags,
+      "description": page.meta.description or config.site_description,
+      "url": page.canonical_url,
+      "inLanguage": "en",
+      "isPartOf": {"@id": website_id},
+      "about": {"@id": software_id},
+      "author": author,
+    } %}
+    {% set graph = [website, software, article] %}
+  {% endif %}
+  {% if is_home %}
+    <meta name="google-site-verification" content="EJrijrYn09GKhvQ2PdxhEEG95UrVCYcUDF05h0LRZD4">
+  {% endif %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": graph} | tojson }}</script>
+{% endblock %}
